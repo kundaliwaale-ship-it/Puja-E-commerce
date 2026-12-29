@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  /* Crisp Alabaster & Clean White Surfaces (Coolors: #EDEDF4) */
+  --surface-ivory: #ffffff;
+  --surface-parchment: #ededf4;
+  --surface-card: #ffffff;
+  --surface-elevated: #f6f6fa;
+
+  /* Crisp Editorial Ink */
+  --ink-primary: #17191e;
+  --ink-secondary: #4a505c;
+  --ink-muted: #767d8c;
+
+  /* Puja Palette: Deep Kumkum (#A20021) & Marigold Saffron (#F3752B) */
+  --accent-crimson: #a20021;
+  --accent-crimson-hover: #85001b;
+  --accent-crimson-soft: #fae8ec;
+
+  --accent-saffron: #f3752b;
+  --accent-saffron-hover: #da611a;
+  --accent-saffron-soft: #fef0e7;
+
+  --accent-sand: #dcdce6;
+  --accent-earth: #a20021;
+
+  /* Semantic Status */
+  --status-success: #266446;
+  --status-success-soft: #e9f4ee;
+  --status-warning: #9c6216;
+  --status-warning-soft: #faf1e1;
+  --status-danger: #a20021;
+  --status-danger-soft: #fae8ec;
+}
+
+@theme inline {
+  --color-background: var(--surface-ivory);
+  --color-surface: var(--surface-parchment);
+  --color-card: var(--surface-card);
+  --color-elevated: var(--surface-elevated);
+
+  --color-foreground: var(--ink-primary);
+  --color-secondary: var(--ink-secondary);
+  --color-muted: var(--ink-muted);
+
+  --color-crimson: var(--accent-crimson);
+  --color-crimson-hover: var(--accent-crimson-hover);
+  --color-crimson-soft: var(--accent-crimson-soft);
+
+  --color-saffron: var(--accent-saffron);
+  --color-saffron-hover: var(--accent-saffron-hover);
+  --color-saffron-soft: var(--accent-saffron-soft);
+  --color-border: var(--accent-sand);
+  --color-earth: var(--accent-earth);
+
+  --color-success: var(--status-success);
+  --color-success-soft: var(--status-success-soft);
+  --color-warning: var(--status-warning);
+  --color-warning-soft: var(--status-warning-soft);
+  --color-danger: var(--status-danger);
+  --color-danger-soft: var(--status-danger-soft);
+
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Newsreader Variable", Georgia, Cambria, "Times New Roman", serif;
+}
+
+body {
+  background-color: var(--surface-ivory);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}

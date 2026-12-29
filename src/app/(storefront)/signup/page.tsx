@@ -1,0 +1,134 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import {
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  Container,
+  Input,
+} from "@/components/ui";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+
+export default function SignupPage() {
+  const router = useRouter();
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setNotice(null);
+    setIsSubmitting(true);
+
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const { data, error: signUpError } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: fullName },
+          emailRedirectTo: `${window.location.origin}/auth/callback`,
+        },
+      });
+      if (signUpError) {
+        setError(signUpError.message);
+        return;
+      }
+
+      if (data.session) {
+        router.push("/account");
+        router.refresh();
+      } else {
+        setNotice(
+          "Account created. Please check your email to confirm your address before signing in."
+        );
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to create account");
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  return (
+    <div className="py-14 sm:py-20">
+      <Container className="max-w-md">
+        <Card>
+          <CardHeader className="space-y-1">
+            <h1 className="font-display text-3xl font-semibold text-foreground">
+              Create Account
+            </h1>
+            <p className="text-sm text-secondary">
+              Save delivery addresses and track your puja orders.
+            </p>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <Input
+                id="fullName"
+                label="Full Name"
+                type="text"
+                required
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder="Your full name"
+              />
+              <Input
+                id="email"
+                label="Email"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+              />
+              <Input
+                id="password"
+                label="Password"
+                type="password"
+                minLength={6}
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Minimum 6 characters"
+              />
+              {error ? (
+                <p className="rounded-lg bg-danger-soft px-3 py-2 text-xs text-danger">
+                  {error}
+                </p>
+              ) : null}
+              {notice ? (
+                <p className="rounded-lg bg-success-soft px-3 py-2 text-xs text-success">
+                  {notice}
+                </p>
+              ) : null}
+              <Button
+                type="submit"
+                className="w-full"
+                size="lg"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? "Creating account..." : "Create Account"}
+              </Button>
+            </form>
+
+            <p className="mt-5 text-center text-xs text-secondary">
+              Already have an account?{" "}
+              <Link href="/login" className="font-semibold text-saffron hover:underline">
+                Sign in
+              </Link>
+            </p>
+          </CardContent>
+        </Card>
+      </Container>
+    </div>
+  );
+}
