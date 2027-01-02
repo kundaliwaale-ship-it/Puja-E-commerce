@@ -37,11 +37,19 @@ async function AccountContent() {
 
 export default function AccountPage() {
   return (
-    <div className="py-6 sm:py-12">
-      <Container>
+    <div className="relative min-h-[70vh] overflow-hidden bg-surface/55 py-6 sm:py-12">
+      <div
+        className="pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-crimson/[0.08] blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute top-40 right-1/4 h-72 w-72 rounded-full bg-saffron/[0.1] blur-3xl"
+        aria-hidden="true"
+      />
+      <Container className="relative">
         <Suspense
           fallback={
-            <div className="h-72 animate-pulse rounded-xl border border-border bg-surface" />
+            <div className="h-72 animate-pulse rounded-2xl border border-white/80 bg-white/60" />
           }
         >
           <AccountContent />

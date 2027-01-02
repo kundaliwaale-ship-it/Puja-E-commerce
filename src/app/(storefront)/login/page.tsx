@@ -50,7 +50,8 @@ function LoginForm() {
   }
 
   return (
-    <Card>
+    <Card className="overflow-hidden border-white/80 bg-white/75 shadow-[0_20px_50px_-24px_rgba(23,25,30,0.16)] ring-1 ring-border/70 backdrop-blur-md">
+      <div className="h-1 w-full bg-gradient-to-r from-crimson via-saffron to-crimson" />
       <CardHeader className="space-y-1">
         <h1 className="font-display text-3xl font-medium text-foreground">
           Sign In
@@ -123,11 +124,19 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="py-14 sm:py-20">
-      <Container className="max-w-md">
+    <div className="relative overflow-hidden bg-surface/55 py-12 sm:py-16">
+      <div
+        className="pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-crimson/[0.08] blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute right-1/4 bottom-0 h-72 w-72 rounded-full bg-saffron/[0.1] blur-3xl"
+        aria-hidden="true"
+      />
+      <Container className="relative max-w-md">
         <Suspense
           fallback={
-            <div className="h-72 animate-pulse rounded-2xl border border-border bg-surface" />
+            <div className="h-72 animate-pulse rounded-2xl border border-white/80 bg-white/60" />
           }
         >
           <LoginForm />
