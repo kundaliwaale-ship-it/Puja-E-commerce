@@ -8,6 +8,7 @@ interface CheckoutBody {
   shippingAddress: ShippingAddress;
   couponCode?: string;
   notes?: string;
+  saveAddress?: boolean;
 }
 
 export async function POST(request: Request) {
@@ -147,6 +148,28 @@ export async function POST(request: Request) {
           { status: 400 }
         );
       }
+      const now = Date.now();
+      if (coupon.starts_at && new Date(coupon.starts_at).getTime() > now) {
+        return NextResponse.json(
+          { error: "This coupon is not active yet." },
+          { status: 400 }
+        );
+      }
+      if (coupon.expires_at && new Date(coupon.expires_at).getTime() < now) {
+        return NextResponse.json(
+          { error: "This coupon has expired." },
+          { status: 400 }
+        );
+      }
+      if (
+        coupon.usage_limit !== null &&
+        coupon.used_count >= coupon.usage_limit
+      ) {
+        return NextResponse.json(
+          { error: "This coupon has reached its usage limit." },
+          { status: 400 }
+        );
+      }
       if (subtotalPaise < coupon.min_order_paise) {
         return NextResponse.json(
           { error: "Order total does not meet the coupon minimum." },
@@ -257,6 +280,22 @@ export async function POST(request: Request) {
       currency: "INR",
       status: "pending",
     });
+
+    // Optionally save shipping address to customer account
+    if (body.saveAddress && userId) {
+      await admin.from("addresses").insert({
+        user_id: userId,
+        recipient_name: addr.recipientName,
+        phone: addr.phone,
+        line1: addr.line1,
+        line2: addr.line2 ?? null,
+        landmark: addr.landmark ?? null,
+        city: addr.city,
+        state: addr.state,
+        postal_code: addr.postalCode,
+        country: addr.country || "India",
+      });
+    }
 
     // Mark cart converted
     await admin

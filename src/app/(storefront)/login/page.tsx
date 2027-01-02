@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
+import { GoogleSignInButton } from "@/components/auth/google-signin-button";
 import {
   Button,
   Card,
@@ -58,7 +59,20 @@ function LoginForm() {
           Access your saved addresses, cart, and order history.
         </p>
       </CardHeader>
-      <CardContent>
+      <CardContent className="space-y-4">
+        <GoogleSignInButton
+          nextPath={nextPath}
+          onError={(msg) => setError(msg)}
+        />
+
+        <div className="relative flex items-center py-1">
+          <div className="h-px flex-1 bg-border" />
+          <span className="px-3 text-[11px] uppercase tracking-wider text-muted">
+            or with email
+          </span>
+          <div className="h-px flex-1 bg-border" />
+        </div>
+
         <form onSubmit={handleSubmit} className="space-y-4">
           <Input
             id="email"
